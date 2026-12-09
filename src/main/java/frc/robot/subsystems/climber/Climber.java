@@ -18,7 +18,7 @@ public class Climber extends SubsystemBase {
 
   public Command getBACKTOWORK() {
     return Commands.runEnd(
-      () -> io.setPivotVelocity(0.0 /* ClimberConstants.kPivotVelocity */),
+      () -> io.setPivotVelocity(ClimberConstants.kPivotVelocity),
       () -> io.setPivotVelocity(0.0),
       this
     );
@@ -26,7 +26,7 @@ public class Climber extends SubsystemBase {
 
   public Command stopworking() {
     return Commands.runEnd(
-      () -> io.setPivotVelocity(-0.0 /* ClimberConstants.kPivotVelocity */),
+      () -> io.setPivotVelocity(-ClimberConstants.kPivotVelocity),
       () -> io.setPivotVelocity(0.0),
       this
     );
@@ -34,7 +34,7 @@ public class Climber extends SubsystemBase {
 
   public Command tipEXTENDTIPEXTENDTIPEXTEND() {
     return Commands.runEnd(
-      () -> io.setExtendVelocity(0.0 /* ClimberConstants.kExtendVelcity */),
+      () -> io.setExtendVelocity(ClimberConstants.kExtendVelocity),
       () -> io.setExtendVelocity(0.0),
       this
     );
@@ -42,7 +42,7 @@ public class Climber extends SubsystemBase {
 
   public Command tipretract() {
     return Commands.runEnd(
-      () -> io.setExtendVelocity(-0.0 /* ClimberConstants.kExtendVelocity */),
+      () -> io.setExtendVelocity(-ClimberConstants.kExtendVelocity),
       () -> io.setExtendVelocity(0.0),
       this
     );
