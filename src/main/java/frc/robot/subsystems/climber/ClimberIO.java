@@ -11,17 +11,11 @@ public interface ClimberIO{
         public double pivotAppliedVolts = 0.0;
         public double pivotCurrentAmps = 0.0;
         
-        public boolean leftExtendConnected = false;
-        public double leftExtendPosition = 0.0;
-        public double leftExtendVelocityRadPerSec = 0.0;
-        public double leftExtendAppliedVolts = 0.0;
-        public double leftExtendCurrentAmps = 0.0;
-
-        public boolean rightExtendConnected = false;
-        public double rightExtendPosition = 0.0;
-        public double rightExtendVelocityRadPerSec = 0.0;
-        public double rightExtendAppliedVolts = 0.0;
-        public double rightExtendCurrentAmps = 0.0;
+        public boolean extendConnected = false;
+        public double extendPosition = 0.0;
+        public double extendVelocityRadPerSec = 0.0;
+        public double extendAppliedVolts = 0.0;
+        public double extendCurrentAmps = 0.0;
     }
 
     public default void updateInputs(ClimberIOInputs inputs) {}
@@ -46,11 +40,11 @@ public interface ClimberIO{
 
     public default void setPivotPosition(double position) {}
 
-    public default void setPivotVelocity(double outputMetersPerSecond) {}
+    public default void setPivotVelocity(double output) {}
 
     public default void setExtendPosition(double position) {}
 
-    public default void setExtendVelocity(double outputMetersPerSecond) {}
+    public default void setExtendVelocity(double output) {}
 
     public default void stop() {}
 }

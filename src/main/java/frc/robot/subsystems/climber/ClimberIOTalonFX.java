@@ -13,25 +13,21 @@ import com.ctre.phoenix6.signals.NeutralModeValue;
 public class ClimberIOTalonFX implements ClimberIO{
     
     private TalonFX pivotMotor;
-    private TalonFX leftExtendMotor;
-    private TalonFX rightExtendMotor;
+    private TalonFX extendMotor;
 
     private TalonFXConfiguration pivotConfig;
-    private TalonFXConfiguration leftExtendConfig;
-    private TalonFXConfiguration rightExtendConfig;
+    private TalonFXConfiguration extendConfig;
 
     private final VelocityVoltage pivotRequest = new VelocityVoltage(0);
     private final VelocityVoltage extendRequest = new VelocityVoltage(0);
 
-    public ClimberIOTalonFX(int pivotMotorID, int leftExtendMotorID, int rightExtendMotorID) {
+    public ClimberIOTalonFX(int pivotMotorID, int extendMotorID) {
         
         pivotMotor = new TalonFX(pivotMotorID);
-        leftExtendMotor = new TalonFX(leftExtendMotorID);
-        rightExtendMotor = new TalonFX(rightExtendMotorID);
+        extendMotor = new TalonFX(extendMotorID);
 
         pivotConfig = new TalonFXConfiguration();
-        leftExtendConfig = new TalonFXConfiguration();
-        rightExtendConfig = new TalonFXConfiguration();
+        extendConfig = new TalonFXConfiguration();
 
         pivotConfig.Slot0.kA = 0.0;
         pivotConfig.Slot0.kD = 0.0;
@@ -41,25 +37,16 @@ public class ClimberIOTalonFX implements ClimberIO{
         pivotConfig.Slot0.kS = 0.0;
         pivotConfig.Slot0.kV = 0.0;
 
-        leftExtendConfig.Slot0.kA = 0.0;
-        leftExtendConfig.Slot0.kD = 0.0;
-        leftExtendConfig.Slot0.kG = 0.0;
-        leftExtendConfig.Slot0.kI = 0.0;
-        leftExtendConfig.Slot0.kP = 0.0;
-        leftExtendConfig.Slot0.kS = 0.0;
-        leftExtendConfig.Slot0.kV = 0.0;
-
-        rightExtendConfig.Slot0.kA = 0.0;
-        rightExtendConfig.Slot0.kD = 0.0;
-        rightExtendConfig.Slot0.kG = 0.0;
-        rightExtendConfig.Slot0.kI = 0.0;
-        rightExtendConfig.Slot0.kP = 0.0;
-        rightExtendConfig.Slot0.kS = 0.0;
-        rightExtendConfig.Slot0.kV = 0.0;
+        extendConfig.Slot0.kA = 0.0;
+        extendConfig.Slot0.kD = 0.0;
+        extendConfig.Slot0.kG = 0.0;
+        extendConfig.Slot0.kI = 0.0;
+        extendConfig.Slot0.kP = 0.0;
+        extendConfig.Slot0.kS = 0.0;
+        extendConfig.Slot0.kV = 0.0;
 
         pivotMotor.getConfigurator().apply(pivotConfig);
-        leftExtendMotor.getConfigurator().apply(leftExtendConfig);
-        rightExtendMotor.getConfigurator().apply(rightExtendConfig);
+        extendMotor.getConfigurator().apply(extendConfig);
     }
 
     @Override
@@ -69,68 +56,54 @@ public class ClimberIOTalonFX implements ClimberIO{
         var pivotVoltage = pivotMotor.getMotorVoltage().refresh();
         var pivotCurrent = pivotMotor.getStatorCurrent().refresh();
 
-        var leftExtendVelocity = leftExtendMotor.getVelocity().refresh();
-        var leftExtendPosition = leftExtendMotor.getPosition().refresh();
-        var leftExtendVoltage = pivotMotor.getMotorVoltage().refresh();
-        var leftExtendCurrent = pivotMotor.getStatorCurrent().refresh();
-
-        var rightExtendVelocity = leftExtendMotor.getVelocity().refresh();
-        var rightExtendPosition = rightExtendMotor.getPosition().refresh();
-        var rightExtendVoltage = pivotMotor.getMotorVoltage().refresh();
-        var rightExtendCurrent = pivotMotor.getStatorCurrent().refresh();
+        var extendVelocity = extendMotor.getVelocity().refresh();
+        var extendPosition = extendMotor.getPosition().refresh();
+        var extendVoltage = pivotMotor.getMotorVoltage().refresh();
+        var extendCurrent = pivotMotor.getStatorCurrent().refresh();
 
         inputs.pivotVelocityRadPerSec = pivotVelocity.getValueAsDouble()
-            * (2.0 * Math.PI * 0.0 /* ClimberConstants.kRadiusMeters */) / 1.0 /* ClimberConstants.kPivotGearRatio */;
+            * (2.0 * Math.PI * ClimberConstants.kRadiusMeters) / ClimberConstants.kPivotGearRatio;
         inputs.pivotPosition = pivotPosition.getValueAsDouble() 
-            * (2.0 * Math.PI * 0.0 /* ClimberConstants.kRadiusMeters */) / 1.0 /* ClimberConstants.kPivotGearRatio */;
+            * (2.0 * Math.PI * ClimberConstants.kRadiusMeters) / ClimberConstants.kPivotGearRatio;
 
-        inputs.leftExtendVelocityRadPerSec = leftExtendVelocity.getValueAsDouble()
-            * (2.0 * Math.PI * 0.0 /* ClimberConstants.kRadiusMeters */) / 1.0 /* ClimberConstants.kExtendGearRatio */;
-        inputs.leftExtendPosition = leftExtendPosition.getValueAsDouble() 
-            * (2.0 * Math.PI * 0.0 /* ClimberConstants.kRadiusMeters */) / 1.0 /* ClimberConstants.kExtendGearRatio */;
-
-        inputs.rightExtendVelocityRadPerSec = rightExtendVelocity.getValueAsDouble()
-            * (2.0 * Math.PI * 0.0 /* ClimberConstants.kRadiusMeters */) / 1.0 /* ClimberConstants.kExtendGearRatio */;
-        inputs.rightExtendPosition = rightExtendPosition.getValueAsDouble() 
-            * (2.0 * Math.PI * 0.0 /* ClimberConstants.kRadiusMeters */) / 1.0 /* ClimberConstants.kExtendGearRatio */;
+        inputs.extendVelocityRadPerSec = extendVelocity.getValueAsDouble()
+            * (2.0 * Math.PI * ClimberConstants.kRadiusMeters) / ClimberConstants.kExtendGearRatio;
+        inputs.extendPosition = extendPosition.getValueAsDouble() 
+            * (2.0 * Math.PI * ClimberConstants.kRadiusMeters) / ClimberConstants.kExtendGearRatio;
         
         inputs.pivotAppliedVolts = pivotVoltage.getValueAsDouble();
-        inputs.leftExtendAppliedVolts = leftExtendVoltage.getValueAsDouble();
-        inputs.rightExtendAppliedVolts = rightExtendVoltage.getValueAsDouble();
+        inputs.extendAppliedVolts = extendVoltage.getValueAsDouble();
         
         // not sure if .getValueAsDouble() returns in amps
         inputs.pivotCurrentAmps = pivotCurrent.getValueAsDouble();
-        inputs.leftExtendCurrentAmps = leftExtendCurrent.getValueAsDouble();
-        inputs.rightExtendCurrentAmps = rightExtendCurrent.getValueAsDouble();
+        inputs.extendCurrentAmps = extendCurrent.getValueAsDouble();
     }
 
     @Override
-    public void setPivotVelocity(double outputMetersPerSecond) {
-        double rotationsPerSecond = outputMetersPerSecond 
-            / (2.0 * Math.PI * 0.0 /* ClimberConstants.kRadiusMeters */);
+    public void setPivotVelocity(double output) {
+        double rotationsPerSecond = output
+            / (2.0 * Math.PI * ClimberConstants.kRadiusMeters );
         
-        double motorRotationsPerSecond = rotationsPerSecond * 0.0 /* ClimberConstants.kPivotGearRatio */;
+        double motorRotationsPerSecond = rotationsPerSecond * ClimberConstants.kPivotGearRatio;
 
         pivotRequest.withVelocity(motorRotationsPerSecond);
         pivotMotor.setControl(pivotRequest);
     }
 
     @Override
-    public void setExtendVelocity(double outputMetersPerSecond) {
-        double rotationsPerSecond = outputMetersPerSecond 
-            / (2.0 * Math.PI * 0.0 /* ClimberConstants.kRadiusMeters */);
+    public void setExtendVelocity(double output) {
+        double rotationsPerSecond = output
+            / (2.0 * Math.PI * ClimberConstants.kRadiusMeters);
 
-        double motorRotationsPerSecond = rotationsPerSecond * 0.0 /* ClimberConstants.kPivotGearRatio */;
+        double motorRotationsPerSecond = rotationsPerSecond * ClimberConstants.kExtendGearRatio;
 
         extendRequest.withVelocity(motorRotationsPerSecond);
-        leftExtendMotor.setControl(extendRequest);
-        rightExtendMotor.setControl(extendRequest);
+        extendMotor.setControl(extendRequest);
     }
 
     @Override
     public void stop() {
         pivotMotor.stopMotor();
-        leftExtendMotor.stopMotor();
-        rightExtendMotor.stopMotor();
+        extendMotor.stopMotor();
     }
 }
