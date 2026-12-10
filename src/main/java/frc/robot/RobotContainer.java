@@ -7,8 +7,6 @@ package frc.robot;
 import frc.robot.Constants.ClimberConstants;
 import frc.robot.Constants.OperatorConstants;
 import frc.robot.commands.Autos;
-import frc.robot.commands.ExampleCommand;
-import frc.robot.subsystems.ExampleSubsystem;
 import frc.robot.subsystems.climber.Climber;
 import frc.robot.subsystems.climber.ClimberIO;
 import frc.robot.subsystems.climber.ClimberIOTalonFX;
@@ -18,8 +16,6 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 
 public class RobotContainer {
-
-  private final ExampleSubsystem m_exampleSubsystem = new ExampleSubsystem();
   private final Climber climber;
 
   private final CommandXboxController driverController = new CommandXboxController(OperatorConstants.kDriverControllerPort);
@@ -42,10 +38,5 @@ public class RobotContainer {
     driverController.a().onTrue(climber.stopworking());
     driverController.b().onTrue(climber.tipEXTENDTIPEXTENDTIPEXTEND());
     driverController.y().onTrue(climber.tipretract());
-  }
-
-  public Command getAutonomousCommand() {
-
-    return Autos.exampleAuto(m_exampleSubsystem);
   }
 }
